@@ -822,17 +822,18 @@ with col_derecha:
             textinfo="percent",
             textfont=dict(color="white", size=11),
             insidetextorientation="horizontal",
-            domain=dict(x=[0.0, 0.56])
         )
 
         fig_donut.update_layout(
-            height=225,
-            margin=dict(r=12, t=5, l=4, b=5),
+            height=245,
+            margin=dict(r=10, t=35, l=10, b=5),
             legend=dict(
-                yanchor="middle",
-                y=0.5,
-                xanchor="left",
-                x=0.60
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="center",
+                x=0.5,
+                font=dict(size=10)
             ),
         )
 
