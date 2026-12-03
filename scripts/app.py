@@ -35,6 +35,7 @@ st.markdown(
                 padding-left: 0.75rem;
                 padding-right: 0.75rem;
             }
+            /* KPIs en cuadrícula 2x2 */
             div[data-testid="stHorizontalBlock"]:first-of-type {
                 display: grid !important;
                 grid-template-columns: repeat(2, 1fr) !important;
@@ -42,6 +43,15 @@ st.markdown(
             }
             div[data-testid="stHorizontalBlock"]:first-of-type > div:first-child {
                 grid-column: 1 / -1 !important;
+            }
+            /* Columnas principales apiladas a ancho completo en celular */
+            div[data-testid="stHorizontalBlock"]:not(:first-of-type) {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            div[data-testid="stHorizontalBlock"]:not(:first-of-type) > div {
+                width: 100% !important;
+                flex: 1 1 100% !important;
             }
             div[data-testid="stMetric"] {
                 padding: 8px 10px;
@@ -650,7 +660,8 @@ with col_centro:
 
     st.plotly_chart(
         fig_terr,
-        use_container_width=True
+        use_container_width=True,
+        config={"displayModeBar": False}
     )
 
     if cultivo == "Todos":
@@ -698,7 +709,8 @@ with col_centro:
 
     st.plotly_chart(
         fig_cult,
-        use_container_width=True
+        use_container_width=True,
+        config={"displayModeBar": False}
     )
 
 
@@ -805,23 +817,27 @@ with col_derecha:
 
         fig_donut.update_traces(
             textposition="inside",
-            textinfo="percent"
+            textinfo="percent",
+            textfont=dict(color="white", size=11),
+            insidetextorientation="horizontal",
+            domain=dict(x=[0.0, 0.62])
         )
 
         fig_donut.update_layout(
             height=225,
-            margin=dict(r=10, t=5, l=0, b=5),
+            margin=dict(r=5, t=5, l=0, b=5),
             legend=dict(
                 yanchor="middle",
                 y=0.5,
                 xanchor="left",
-                x=1.0
+                x=0.66
             ),
         )
 
         st.plotly_chart(
             fig_donut,
-            use_container_width=True
+            use_container_width=True,
+            config={"displayModeBar": False}
         )
 
     else:
@@ -849,23 +865,27 @@ with col_derecha:
 
         fig_uso.update_traces(
             textposition="inside",
-            textinfo="percent"
+            textinfo="percent",
+            textfont=dict(color="white", size=11),
+            insidetextorientation="horizontal",
+            domain=dict(x=[0.0, 0.62])
         )
 
         fig_uso.update_layout(
             height=225,
-            margin=dict(r=10, t=5, l=0, b=5),
+            margin=dict(r=5, t=5, l=0, b=5),
             legend=dict(
                 yanchor="middle",
                 y=0.5,
                 xanchor="left",
-                x=1.0
+                x=0.66
             )
         )
 
         st.plotly_chart(
             fig_uso,
-            use_container_width=True
+            use_container_width=True,
+            config={"displayModeBar": False}
         )
 
     else:
