@@ -44,13 +44,15 @@ st.markdown(
             div[data-testid="stHorizontalBlock"]:first-of-type > div:first-child {
                 grid-column: 1 / -1 !important;
             }
-            /* Columnas principales apiladas a ancho completo en celular */
+            /* Fuerza que las columnas principales ocupen todo el ancho en celular */
             div[data-testid="stHorizontalBlock"]:not(:first-of-type) {
-                display: flex !important;
                 flex-direction: column !important;
             }
-            div[data-testid="stHorizontalBlock"]:not(:first-of-type) > div {
+            div[data-testid="stHorizontalBlock"]:not(:first-of-type) > div[data-testid="column"],
+            div[data-testid="stHorizontalBlock"]:not(:first-of-type) > div[data-testid="stColumn"] {
                 width: 100% !important;
+                min-width: 100% !important;
+                max-width: 100% !important;
                 flex: 1 1 100% !important;
             }
             div[data-testid="stMetric"] {
@@ -949,5 +951,10 @@ with col_derecha:
         tabla_final,
         hide_index=True,
         use_container_width=True,
-        height=215
+        height=175,
+        column_config={
+            "Departamento": st.column_config.TextColumn("Depto.", width="small"),
+            "Provincia líder": st.column_config.TextColumn("Provincia", width="medium"),
+            "Cultivo destacado": st.column_config.TextColumn("Cultivo líder", width="medium"),
+        }
     )
