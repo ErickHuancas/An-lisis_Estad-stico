@@ -11,7 +11,7 @@ st.set_page_config(
     page_title="AGRODATA · ENA 2024",
     page_icon="🌱",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 st.markdown(
@@ -26,6 +26,29 @@ st.markdown(
         }
         div[data-testid="stMetricValue"] {
             font-size: 1.55rem !important;
+        }
+
+        /* Ajustes específicos para tablets y celulares (no afecta PC) */
+        @media (max-width: 768px) {
+            .block-container {
+                padding-top: 1.2rem;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            div[data-testid="stHorizontalBlock"]:first-of-type {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.6rem !important;
+            }
+            div[data-testid="stHorizontalBlock"]:first-of-type > div:first-child {
+                grid-column: 1 / -1 !important;
+            }
+            div[data-testid="stMetric"] {
+                padding: 8px 10px;
+            }
+            div[data-testid="stMetricValue"] {
+                font-size: 1.2rem !important;
+            }
         }
     </style>
     """,
@@ -580,7 +603,8 @@ with col_mapa:
 
     st.plotly_chart(
         fig_mapa,
-        use_container_width=True
+        use_container_width=True,
+        config={"scrollZoom": True}
     )
 
 
@@ -785,10 +809,9 @@ with col_derecha:
         )
 
         fig_donut.update_layout(
-            height=240,
-            margin=dict(r=0, t=5, l=0, b=5),
+            height=225,
+            margin=dict(r=10, t=5, l=0, b=5),
             legend=dict(
-                orientation="v",
                 yanchor="middle",
                 y=0.5,
                 xanchor="left",
@@ -830,10 +853,9 @@ with col_derecha:
         )
 
         fig_uso.update_layout(
-            height=240,
-            margin=dict(r=0, t=5, l=0, b=5),
+            height=225,
+            margin=dict(r=10, t=5, l=0, b=5),
             legend=dict(
-                orientation="v",
                 yanchor="middle",
                 y=0.5,
                 xanchor="left",
@@ -845,7 +867,6 @@ with col_derecha:
             fig_uso,
             use_container_width=True
         )
-
 
     else:
         st.info(
